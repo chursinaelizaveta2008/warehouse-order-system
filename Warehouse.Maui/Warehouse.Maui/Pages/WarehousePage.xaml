@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Warehouse.Maui.Pages.WarehousePage"
+             Title="Склад">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Фильтр по зонам: горизонтальная панель -->
+        <ScrollView Grid.Row="0"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    Padding="16,12,16,4">
+            <HorizontalStackLayout x:Name="ChipsLayout" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ChipBorder}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChipTapped" />
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Brand}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{Binding Name}" Style="{StaticResource ChipLabel}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="TextColor" Value="White" />
+                                        <Setter Property="FontAttributes" Value="Bold" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Список товаров -->
+        <CollectionView x:Name="ProductsList"
+                        Grid.Row="1"
+                        Margin="0,8,0,0"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="В этой зоне пока нет товаров"
+                       Style="{StaticResource Muted}"
+                       HorizontalOptions="Center"
+                       Margin="0,48,0,0" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Margin="16,0">
+                        <VerticalStackLayout Spacing="8">
+
+                            <!-- Шапка: название и артикул -->
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding Sku}"
+                                       Style="{StaticResource Muted}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+
+                            <!-- Характеристики -->
+                            <Label Text="{Binding Characteristics}" Style="{StaticResource Muted}" />
+
+                            <!-- Теги -->
+                            <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding Tags}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource TagBorder}"
+                                                BackgroundColor="{Binding Background}">
+                                            <Label Text="{Binding Text}"
+                                                   TextColor="{Binding Foreground}"
+                                                   Style="{StaticResource TagLabel}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+
+                            <!-- Количество -->
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Border Style="{StaticResource StatBox}">
+                                    <VerticalStackLayout>
+                                        <Label Text="Свободно" Style="{StaticResource Muted}" />
+                                        <Label Text="{Binding Free, StringFormat='{0} шт.'}" Style="{StaticResource StatValue}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource StatBox}">
+                                    <VerticalStackLayout>
+                                        <Label Text="В резерве" Style="{StaticResource Muted}" />
+                                        <Label Text="{Binding Reserved, StringFormat='{0} шт.'}" Style="{StaticResource StatValue}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Кнопка снизу -->
+        <Button Grid.Row="2"
+                Text="+ Добавить товар на склад"
+                Style="{StaticResource PrimaryButton}"
+                Margin="16,8,16,16"
+                Clicked="OnAddProduct" />
+    </Grid>
+</ContentPage>

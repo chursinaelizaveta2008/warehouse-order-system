@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Warehouse.Maui.Pages.OrdersPage"
+             Title="Заказы">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Button Grid.Row="0"
+                Text="+ Создать заказ"
+                Style="{StaticResource PrimaryButton}"
+                Margin="16,12,16,8"
+                Clicked="OnCreateOrder" />
+
+        <CollectionView x:Name="OrdersList"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Заказов пока нет. Нажмите «Создать заказ»."
+                       Style="{StaticResource Muted}"
+                       HorizontalOptions="Center"
+                       Margin="0,48,0,0" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Margin="16,0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOrderTapped" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Text="{Binding Title}" Style="{StaticResource CardTitle}" />
+                                <Border Grid.Column="1"
+                                        Style="{StaticResource TagBorder}"
+                                        Margin="0"
+                                        BackgroundColor="{Binding StatusTag.Background}">
+                                    <Label Text="{Binding StatusTag.Text}"
+                                           TextColor="{Binding StatusTag.Foreground}"
+                                           Style="{StaticResource TagLabel}" />
+                                </Border>
+                            </Grid>
+
+                            <Label Text="{Binding CustomerName}" Style="{StaticResource Body}" />
+
+                            <Label Text="{Binding ItemsSummary}"
+                                   Style="{StaticResource Muted}"
+                                   MaxLines="2"
+                                   LineBreakMode="TailTruncation" />
+
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                                <Label Text="{Binding ClientTypeText, StringFormat='Клиент: {0}'}"
+                                       Style="{StaticResource Muted}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding TotalText}"
+                                       Style="{StaticResource StatValue}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

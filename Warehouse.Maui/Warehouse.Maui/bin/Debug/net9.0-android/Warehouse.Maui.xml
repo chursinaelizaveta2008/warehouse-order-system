@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Warehouse.Maui</name>
+    </assembly>
+    <members>
+        <member name="T:Warehouse.Maui.Models.Box">
+            <summary>Тара (коробка), в которую упакована часть заказа.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.TagItem">
+            <summary>Цветной бейдж: текст + цвет фона + цвет текста.</summary>
+        </member>
+        <member name="M:Warehouse.Maui.Models.TagItem.#ctor(System.String,Microsoft.Maui.Graphics.Color,Microsoft.Maui.Graphics.Color)">
+            <summary>Цветной бейдж: текст + цвет фона + цвет текста.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.Tags">
+            <summary>Готовые бейджи. Чтобы поменять цвета, достаточно поправить их здесь.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.EventRecord">
+            <summary>Запись журнала событий.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.ObservableBase">
+            <summary>Минимальная реализация INotifyPropertyChanged, чтобы экран обновлялся при смене данных.</summary>
+        </member>
+        <member name="P:Warehouse.Maui.Models.Product.Free">
+            <summary>Свободно на складе.</summary>
+        </member>
+        <member name="P:Warehouse.Maui.Models.Product.Reserved">
+            <summary>В резерве под подтверждённые заказы.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.ReportRow">
+            <summary>Строка отчёта: слева текст, справа значение. Заголовки выводятся жирным.</summary>
+        </member>
+        <member name="M:Warehouse.Maui.Models.ReportRow.#ctor(System.String,System.String,System.Boolean)">
+            <summary>Строка отчёта: слева текст, справа значение. Заголовки выводятся жирным.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.PriceBreakdown">
+            <summary>Расчёт стоимости заказа.</summary>
+        </member>
+        <member name="M:Warehouse.Maui.Models.PriceBreakdown.#ctor(System.Decimal,System.Decimal,System.Decimal,System.String)">
+            <summary>Расчёт стоимости заказа.</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Models.ZoneChip">
+            <summary>Кнопка-фильтр зоны хранения в верхней панели вкладки «Склад».</summary>
+        </member>
+        <member name="P:Warehouse.Maui.Models.ZoneChip.Zone">
+            <summary>null = «Все».</summary>
+        </member>
+        <member name="T:Warehouse.Maui.Services.FakeWarehouse">
+            <summary>
+            ВРЕМЕННЫЕ тестовые данные и «логика» для вёрстки экранов.
+            Позже этот класс заменяется настоящими сервисами из Warehouse.Application
+            (IOrderService, IStockService, IReportService ...), а экраны остаются теми же.
+            </summary>
+        </member>
+        <member name="M:Warehouse.Maui.Services.FakeWarehouse.Confirm(Warehouse.Maui.Models.Order)">
+            <returns>Текст ошибки или null, если всё получилось.</returns>
+        </member>
+        <member name="T:Warehouse.Maui.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+    </members>
+</doc>

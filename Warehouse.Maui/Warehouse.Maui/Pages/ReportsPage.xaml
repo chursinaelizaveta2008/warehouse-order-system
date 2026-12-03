@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Warehouse.Maui.Pages.ReportsPage"
+             Title="Отчёты">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16,12,16,0" RowSpacing="10">
+
+        <!-- Выбор типа отчёта -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label Text="Тип отчёта" Style="{StaticResource Muted}" />
+            <Picker x:Name="TypePicker"
+                    Title="Выберите отчёт"
+                    SelectedIndexChanged="OnTypeChanged" />
+        </VerticalStackLayout>
+
+        <!-- Для упаковочного листа: выбор заказа -->
+        <VerticalStackLayout x:Name="OrderBlock" Grid.Row="1" Spacing="4" IsVisible="False">
+            <Label Text="Заказ" Style="{StaticResource Muted}" />
+            <Picker x:Name="OrderPicker"
+                    Title="Выберите заказ"
+                    ItemDisplayBinding="{Binding PickerText}" />
+        </VerticalStackLayout>
+
+        <!-- Результат -->
+        <ScrollView Grid.Row="2">
+            <Grid>
+                <Label x:Name="HintLabel"
+                       Text="Выберите тип отчёта и нажмите «Сформировать отчёт»"
+                       Style="{StaticResource Muted}"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,40,0,0" />
+
+                <Border x:Name="ResultCard" Style="{StaticResource Card}" IsVisible="False" VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="10">
+                        <Label x:Name="ReportTitle" Style="{StaticResource CardTitle}" />
+
+                        <VerticalStackLayout x:Name="RowsLayout" Spacing="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <Label Text="{Binding Left}" Style="{StaticResource Body}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsHeader}" Value="True">
+                                                    <Setter Property="FontAttributes" Value="Bold" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Right}"
+                                               Style="{StaticResource Muted}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+
+        <Button Grid.Row="3"
+                Text="Сформировать отчёт"
+                Style="{StaticResource PrimaryButton}"
+                Margin="0,0,0,16"
+                Clicked="OnGenerate" />
+    </Grid>
+</ContentPage>

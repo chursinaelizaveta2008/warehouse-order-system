@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Warehouse.Maui.Pages.AddProductPage"
+             Title="Новая позиция"
+             Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Товар" Style="{StaticResource CardTitle}" />
+                        <Entry x:Name="NameEntry" Placeholder="Название" />
+                        <Entry x:Name="SkuEntry" Placeholder="Артикул (например, WH-1003)" />
+                        <Entry x:Name="PriceEntry" Placeholder="Цена, ₽" Keyboard="Numeric" />
+                        <Entry x:Name="WeightEntry" Placeholder="Вес, кг" Keyboard="Numeric" />
+                        <Entry x:Name="VolumeEntry" Placeholder="Объём, л" Keyboard="Numeric" />
+                        <Entry x:Name="QtyEntry" Placeholder="Количество на складе, шт." Keyboard="Numeric" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Хранение" Style="{StaticResource CardTitle}" />
+
+                        <Label Text="Зона хранения" Style="{StaticResource Muted}" />
+                        <Picker x:Name="ZonePicker"
+                                Title="Выберите зону"
+                                SelectedIndexChanged="OnZoneChanged" />
+
+                        <Label Text="Признаки" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Хрупкое" Style="{StaticResource Body}" VerticalOptions="Center" />
+                            <Switch x:Name="FragileSwitch" Grid.Column="1" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Опасное" Style="{StaticResource Body}" VerticalOptions="Center" />
+                            <Switch x:Name="HazardSwitch" Grid.Column="1" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Температурный режим (холодное)" Style="{StaticResource Body}" VerticalOptions="Center" />
+                            <Switch x:Name="ColdSwitch" Grid.Column="1" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Margin="16,8,16,16">
+            <Button Text="Отмена" Style="{StaticResource SecondaryButton}" Clicked="OnCancel" />
+            <Button Grid.Column="1" Text="Сохранить" Style="{StaticResource PrimaryButton}" Clicked="OnSave" />
+        </Grid>
+    </Grid>
+</ContentPage>
